@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart, Github, Mail } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { FadeIn } from './animations';
+import { IdeaDialog } from './IdeaDialog';
 
 export const Footer: React.FC = () => {
     const { t } = useI18n();
@@ -39,17 +40,17 @@ export const Footer: React.FC = () => {
                     whileTap={{ scale: 0.98 }}
                     style={{ maxWidth: '300px', margin: '0 auto 1.5rem' }}
                 >
-                    <a 
-                        href="https://suppi.pl/rafcio" 
-                        target="_blank" 
+                    <a
+                        href="https://suppi.pl/rafcio"
+                        target="_blank"
                         rel="noopener noreferrer"
                         style={{ display: 'block' }}
                     >
-                        <img 
-                            width="165" 
-                            src="https://suppi.pl/api/widget/button.svg?fill=6457FF&textColor=ffffff" 
+                        <img
+                            width="165"
+                            src="https://suppi.pl/api/widget/button.svg?fill=6457FF&textColor=ffffff"
                             alt={t('supportAuthorButton')}
-                            style={{ 
+                            style={{
                                 borderRadius: 'var(--radius-lg)',
                                 boxShadow: '0 4px 15px rgba(100, 87, 255, 0.3)'
                             }}
@@ -104,8 +105,8 @@ export const Footer: React.FC = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7 }}
-                    style={{ 
-                        fontSize: '0.875rem', 
+                    style={{
+                        fontSize: '0.875rem',
                         color: 'var(--text-muted)',
                         display: 'flex',
                         alignItems: 'center',
@@ -115,10 +116,10 @@ export const Footer: React.FC = () => {
                     }}
                 >
                     &copy; {currentYear}{' '}
-                    <motion.a 
-                        href="mailto:rafal.maculewicz@tuta.com" 
-                        style={{ 
-                            color: 'var(--primary-color)', 
+                    <motion.a
+                        href="mailto:rafal.maculewicz@tuta.com"
+                        style={{
+                            color: 'var(--primary-color)',
                             textDecoration: 'none',
                             fontWeight: 600
                         }}
@@ -133,6 +134,16 @@ export const Footer: React.FC = () => {
                         <Heart size={14} fill="var(--error-color)" color="var(--error-color)" />
                     </motion.span>
                 </motion.p>
+
+                {/* Suggest an idea */}
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.8 }}
+                    style={{ marginTop: '0.75rem' }}
+                >
+                    <IdeaDialog />
+                </motion.div>
             </motion.div>
         </FadeIn>
     );
