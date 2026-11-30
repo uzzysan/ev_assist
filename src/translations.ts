@@ -57,7 +57,9 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'This site will always be free',
         sponsorText1: 'and this space is waiting for one company',
         sponsorText2: 'willing to place their logo here with the',
-        sponsorBadge: 'proud sponsor'
+        sponsorBadge: 'proud sponsor',
+        sponsorEyebrow: 'Project sponsor',
+        sponsorSupports: 'Supports free access to EV Assist'
     },
     pl: {
         appTitle: 'EV Assist',
@@ -111,7 +113,9 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'Ta strona będzie zawsze darmowa',
         sponsorText1: 'a to miejsce czeka na jedną firmę',
         sponsorText2: 'chętną umieścić tu swoje logo z',
-        sponsorBadge: 'dumny sponsor'
+        sponsorBadge: 'dumny sponsor',
+        sponsorEyebrow: 'Sponsor projektu',
+        sponsorSupports: 'Wspiera darmowy EV Assist'
     },
     de: {
         appTitle: 'EV Assist',
@@ -165,7 +169,9 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'Diese Seite bleibt immer kostenlos',
         sponsorText1: 'und dieser Platz wartet auf ein Unternehmen',
         sponsorText2: 'das bereit ist, sein Logo hier mit dem Titel',
-        sponsorBadge: 'stolzer Sponsor'
+        sponsorBadge: 'stolzer Sponsor',
+        sponsorEyebrow: 'Projektsponsor',
+        sponsorSupports: 'Unterstützt den kostenlosen Zugang zu EV Assist'
     },
     fr: {
         appTitle: 'EV Assist',
@@ -219,7 +225,9 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'Ce site sera toujours gratuit',
         sponsorText1: 'et cet espace attend une entreprise',
         sponsorText2: 'souhaitant placer son logo ici avec le titre',
-        sponsorBadge: 'fier sponsor'
+        sponsorBadge: 'fier sponsor',
+        sponsorEyebrow: 'Sponsor du projet',
+        sponsorSupports: 'Soutient l’accès gratuit à EV Assist'
     },
     es: {
         appTitle: 'EV Assist',
@@ -273,7 +281,9 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'Este sitio siempre será gratuito',
         sponsorText1: 'y este espacio espera una empresa',
         sponsorText2: 'dispuesta a colocar su logo aquí con el título',
-        sponsorBadge: 'orgulloso patrocinador'
+        sponsorBadge: 'orgulloso patrocinador',
+        sponsorEyebrow: 'Patrocinador del proyecto',
+        sponsorSupports: 'Apoya el acceso gratuito a EV Assist'
     },
     it: {
         appTitle: 'EV Assist',
@@ -327,6 +337,8 @@ export const translations: Record<Locale, Translations> = {
         sponsorTitle: 'Questo sito sarà sempre gratuito',
         sponsorText1: 'e questo spazio attende un azienda',
         sponsorText2: 'disposta a inserire qui il proprio logo con il titolo',
-        sponsorBadge: 'orgoglioso sponsor'
+        sponsorBadge: 'orgoglioso sponsor',
+        sponsorEyebrow: 'Sponsor del progetto',
+        sponsorSupports: 'Sostiene l’accesso gratuito a EV Assist'
     }
 };

@@ -18,3 +18,33 @@ h6 {
 button {
   font-family: inherit;
 }
+/* Wariant sponsora z logo (VITE_PROJECT_SPONSOR_NAME/LOGO) — klasy zamiast stylów inline */
+.sponsor-eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.sponsor-logo {
+    margin: 0.75rem auto 0.5rem;
+    border-radius: 8px;
+    display: block;
+    object-fit: contain; /* szerokie logo nie przekracza zarezerwowanych 48x48 */
+}
+
+.sponsor-name {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.sponsor-supports {
+    margin: 0;
+    opacity: 0.8;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}

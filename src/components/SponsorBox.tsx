@@ -4,6 +4,12 @@ import { Gem, Sparkles } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { AnimatedIcon, FadeIn } from './animations';
 
+// Konfiguracja sponsora projektu — jeden sponsor, bez rotacji.
+// Konfiguracja sponsora projektu — jeden sponsor, bez rotacji, przez Vite env:
+//   VITE_PROJECT_SPONSOR_NAME, VITE_PROJECT_SPONSOR_LOGO (puste = stan wyłączony,
+//   obecna karta „Ta strona będzie zawsze darmowa”). Logo dostaje alt="",
+// bo nazwa firmy jest wypisana obok.
+
 export const SponsorBox: React.FC = () => {
     const { t } = useI18n();
     
@@ -118,6 +124,14 @@ export const SponsorBox: React.FC = () => {
                         />
                     </motion.div>
                     
+                    {[{ name: '', logo: '' }][0].name.length > 0 ? (
+                        <div style={{ position: 'relative', zIndex: 1 }}>
+                            <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
+                            <img src="" alt="" width={48} height={48} className="sponsor-logo" />
+                            <h3 className="sponsor-name">{''}</h3>
+                            <p className="sponsor-supports">{t('sponsorSupports')}</p>
+                        </div>
+                    ) : (
                     <div style={{ position: 'relative', zIndex: 1 }}>
                         <h3 style={{ 
                             margin: '0 0 0.5rem 0', 
@@ -147,8 +161,10 @@ export const SponsorBox: React.FC = () => {
                             </motion.span>
                         </p>
                     </div>
+                    )}
                 </motion.div>
             </div>
         </FadeIn>
     );
 };
+
