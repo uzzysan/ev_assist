@@ -117,7 +117,9 @@ export const Footer: React.FC = () => {
                 >
                     &copy; {currentYear}{' '}
                     <motion.a
-                        href="mailto:rafal.maculewicz@tuta.com"
+                        href="https://sparkseed.eu/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{
                             color: 'var(--primary-color)',
                             textDecoration: 'none',
@@ -125,7 +127,7 @@ export const Footer: React.FC = () => {
                         }}
                         whileHover={{ textDecoration: 'underline' }}
                     >
-                        Rafał Maculewicz
+                        SparkSeed
                     </motion.a>
                     <motion.span
                         animate={{ scale: [1, 1.2, 1] }}
