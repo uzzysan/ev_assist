@@ -124,7 +124,7 @@ export const SponsorBox: React.FC = () => {
                         />
                     </motion.div>
                     
-                    {[{ name: '', logo: '' }].some(function (s) { return Boolean(s.name && s.logo); }) ? (
+                    {[{ name: '', logo: '' }][0].name.length > 0 ? (
                         <div style={{ position: 'relative', zIndex: 1 }}>
                             <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
                             <img src="" alt="" width={48} height={48} className="sponsor-logo" />
