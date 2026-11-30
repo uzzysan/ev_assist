@@ -131,7 +131,6 @@ export const SponsorBox: React.FC = () => {
                             }}>
                                 {t('sponsorEyebrow')}
                             </p>
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={SPONSOR.logo}
                                 alt={SPONSOR.name}
