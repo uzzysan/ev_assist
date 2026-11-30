@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Gem, Sparkles } from 'lucide-react';
 import { useI18n } from '../i18n';
 import { AnimatedIcon, FadeIn } from './animations';
+import { SPONSOR } from '../sponsor';
 
 export const SponsorBox: React.FC = () => {
     const { t } = useI18n();
@@ -118,6 +119,43 @@ export const SponsorBox: React.FC = () => {
                         />
                     </motion.div>
                     
+                    {SPONSOR ? (
+                        <div style={{ position: 'relative', zIndex: 1 }}>
+                            <p style={{
+                                margin: 0,
+                                fontSize: '0.75rem',
+                                fontWeight: 600,
+                                letterSpacing: '0.08em',
+                                textTransform: 'uppercase' as const,
+                                color: 'var(--text-secondary)'
+                            }}>
+                                {t('sponsorEyebrow')}
+                            </p>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src={SPONSOR.logo}
+                                alt={SPONSOR.name}
+                                width={48}
+                                height={48}
+                                style={{
+                                    margin: '0.75rem auto 0.5rem',
+                                    borderRadius: '8px',
+                                    display: 'block'
+                                }}
+                            />
+                            <h3 style={{
+                                margin: '0 0 0.25rem 0',
+                                fontSize: '1.25rem',
+                                fontWeight: 700,
+                                color: 'var(--text-color)'
+                            }}>
+                                {SPONSOR.name}
+                            </h3>
+                            <p style={{ margin: 0, opacity: 0.8, lineHeight: 1.6, color: 'var(--text-secondary)' }}>
+                                {t('sponsorSupports')}
+                            </p>
+                        </div>
+                    ) : (
                     <div style={{ position: 'relative', zIndex: 1 }}>
                         <h3 style={{ 
                             margin: '0 0 0.5rem 0', 
@@ -147,6 +185,7 @@ export const SponsorBox: React.FC = () => {
                             </motion.span>
                         </p>
                     </div>
+                    )}
                 </motion.div>
             </div>
         </FadeIn>
