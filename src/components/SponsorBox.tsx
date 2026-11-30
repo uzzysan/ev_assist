@@ -10,8 +10,27 @@ import { AnimatedIcon, FadeIn } from './animations';
 //   obecna karta „Ta strona będzie zawsze darmowa”). Logo dostaje alt="",
 // bo nazwa firmy jest wypisana obok.
 
-export const SponsorBox: React.FC = () => {
-    const { t } = useI18n();
+// Widok pojedynczego sponsora: z logo i nazwą, gdy oba są ustawione;
+// w przeciwnym razie pokazuje dzieci (obecny pusty stan zaproszenia).
+// Logo dostaje alt="", bo nazwa firmy jest wypisana obok.
+function SponsorView(props: {
+    name: string;
+    logo: string;
+    children: React.ReactNode;
+}) {
+    const i18n = useI18n();
+    if (!props.name || !props.logo) return <>{props.children}</>;
+    return (
+        <div style={{ position: 'relative', zIndex: 1 }}>
+            <p className="sponsor-eyebrow">{i18n.t('sponsorEyebrow')}</p>
+            <img src={props.logo} alt="" width={48} height={48} className="sponsor-logo" />
+            <h3 className="sponsor-name">{props.name}</h3>
+            <p className="sponsor-supports">{i18n.t('sponsorSupports')}</p>
+        </div>
+    );
+}
+
+export const SponsorBox: React.FC = () => {    const { t } = useI18n();
     
     return (
         <FadeIn delay={0.2} direction="down">
@@ -161,26 +180,3 @@ export const SponsorBox: React.FC = () => {
     );
 };
 
-// Widok pojedynczego sponsora: z logo i nazwą, gdy oba są ustawione;
-// w przeciwnym razie pokazuje dzieci (obecny pusty stan zaproszenia).
-// Logo dostaje alt="", bo nazwa firmy jest wypisana obok.
-function SponsorView({
-    name,
-    logo,
-    children,
-}: {
-    name: string;
-    logo: string;
-    children: React.ReactNode;
-}) {
-    const { t } = useI18n();
-    if (!name || !logo) return <>{children}</>;
-    return (
-        <div style={{ position: 'relative', zIndex: 1 }}>
-            <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
-            <img src={logo} alt="" width={48} height={48} className="sponsor-logo" />
-            <h3 className="sponsor-name">{name}</h3>
-            <p className="sponsor-supports">{t('sponsorSupports')}</p>
-        </div>
-    );
-}
