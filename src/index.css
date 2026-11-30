@@ -32,6 +32,7 @@ button {
     margin: 0.75rem auto 0.5rem;
     border-radius: 8px;
     display: block;
+    object-fit: contain; /* szerokie logo nie przekracza zarezerwowanych 48x48 */
 }
 
 .sponsor-name {

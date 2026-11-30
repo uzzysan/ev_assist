@@ -124,7 +124,7 @@ export const SponsorBox: React.FC = () => {
                             <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
                             <img
                                 src={SPONSOR.logo}
-                                alt={SPONSOR.name}
+                                alt=""
                                 width={48}
                                 height={48}
                                 className="sponsor-logo"
