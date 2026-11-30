@@ -124,23 +124,7 @@ export const SponsorBox: React.FC = () => {
                         />
                     </motion.div>
                     
-                    {import.meta.env.VITE_PROJECT_SPONSOR_NAME &&
-                    import.meta.env.VITE_PROJECT_SPONSOR_LOGO ? (
-                        <div style={{ position: 'relative', zIndex: 1 }}>
-                            <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
-                            <img
-                                src={import.meta.env.VITE_PROJECT_SPONSOR_LOGO}
-                                alt=""
-                                width={48}
-                                height={48}
-                                className="sponsor-logo"
-                            />
-                            <h3 className="sponsor-name">{
-                                import.meta.env.VITE_PROJECT_SPONSOR_NAME
-                            }</h3>
-                            <p className="sponsor-supports">{t('sponsorSupports')}</p>
-                        </div>
-                    ) : (
+                    <SponsorView name="" logo="">
                     <div style={{ position: 'relative', zIndex: 1 }}>
                         <h3 style={{ 
                             margin: '0 0 0.5rem 0', 
@@ -170,9 +154,33 @@ export const SponsorBox: React.FC = () => {
                             </motion.span>
                         </p>
                     </div>
-                    )}
+                    </SponsorView>
                 </motion.div>
             </div>
         </FadeIn>
     );
 };
+
+// Widok pojedynczego sponsora: z logo i nazwą, gdy oba są ustawione;
+// w przeciwnym razie pokazuje dzieci (obecny pusty stan zaproszenia).
+// Logo dostaje alt="", bo nazwa firmy jest wypisana obok.
+function SponsorView({
+    name,
+    logo,
+    children,
+}: {
+    name: string;
+    logo: string;
+    children: React.ReactNode;
+}) {
+    const { t } = useI18n();
+    if (!name || !logo) return <>{children}</>;
+    return (
+        <div style={{ position: 'relative', zIndex: 1 }}>
+            <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
+            <img src={logo} alt="" width={48} height={48} className="sponsor-logo" />
+            <h3 className="sponsor-name">{name}</h3>
+            <p className="sponsor-supports">{t('sponsorSupports')}</p>
+        </div>
+    );
+}
