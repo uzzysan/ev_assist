@@ -121,38 +121,16 @@ export const SponsorBox: React.FC = () => {
                     
                     {SPONSOR ? (
                         <div style={{ position: 'relative', zIndex: 1 }}>
-                            <p style={{
-                                margin: 0,
-                                fontSize: '0.75rem',
-                                fontWeight: 600,
-                                letterSpacing: '0.08em',
-                                textTransform: 'uppercase' as const,
-                                color: 'var(--text-secondary)'
-                            }}>
-                                {t('sponsorEyebrow')}
-                            </p>
+                            <p className="sponsor-eyebrow">{t('sponsorEyebrow')}</p>
                             <img
                                 src={SPONSOR.logo}
                                 alt={SPONSOR.name}
                                 width={48}
                                 height={48}
-                                style={{
-                                    margin: '0.75rem auto 0.5rem',
-                                    borderRadius: '8px',
-                                    display: 'block'
-                                }}
+                                className="sponsor-logo"
                             />
-                            <h3 style={{
-                                margin: '0 0 0.25rem 0',
-                                fontSize: '1.25rem',
-                                fontWeight: 700,
-                                color: 'var(--text-color)'
-                            }}>
-                                {SPONSOR.name}
-                            </h3>
-                            <p style={{ margin: 0, opacity: 0.8, lineHeight: 1.6, color: 'var(--text-secondary)' }}>
-                                {t('sponsorSupports')}
-                            </p>
+                            <h3 className="sponsor-name">{SPONSOR.name}</h3>
+                            <p className="sponsor-supports">{t('sponsorSupports')}</p>
                         </div>
                     ) : (
                     <div style={{ position: 'relative', zIndex: 1 }}>
