@@ -18,7 +18,7 @@ h6 {
 button {
   font-family: inherit;
 }
-/* Wariant sponsora z logo (src/sponsor.ts) — klasy zamiast stylów inline */
+/* Wariant sponsora z logo (VITE_PROJECT_SPONSOR_NAME/LOGO) — klasy zamiast stylów inline */
 .sponsor-eyebrow {
     margin: 0;
     font-size: 0.75rem;
